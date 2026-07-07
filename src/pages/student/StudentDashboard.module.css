@@ -1,0 +1,407 @@
+/* src/pages/student/StudentDashboard.module.css */
+
+.loadingState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 18px;
+  color: var(--color-muted);
+}
+
+.loaderRing {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid var(--color-primary-soft);
+  border-top-color: var(--color-primary);
+  animation: ccSpin 0.9s linear infinite;
+}
+
+/* =========================================================================
+   WELCOME HERO (Dynamic Glassmorphism)
+   ========================================================================= */
+
+.welcome {
+  /* Adapts seamlessly between Light and Dark mode */
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-faint) 0%,
+    var(--glass-bg) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome::after {
+  content: "";
+  position: absolute;
+  bottom: -150px;
+  left: 20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    var(--color-accent-soft) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.welcomeText {
+  flex: 1;
+  min-width: 280px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcomeRight {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  color: var(--color-text); /* Fixed from hardcoded white */
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--color-primary-darker);
+}
+
+.welcomeTitle {
+  color: var(--color-text);
+  font-size: 34px;
+  margin-bottom: 12px;
+  letter-spacing: -0.03em;
+}
+
+.wave {
+  display: inline-block;
+  animation: ccWave 2.4s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes ccWave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.welcomeBlurb {
+  color: var(--color-text-soft);
+  max-width: 540px;
+  margin-bottom: 24px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.welcomeActions {
+  display: flex;
+  gap: 12px;
+}
+
+/* =========================================================================
+   SIDE COLUMN
+   ========================================================================= */
+
+.sideCol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.skills {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* =========================================================================
+   TIMELINE (Connected Graph)
+   ========================================================================= */
+
+.roadmapContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.roadmapProgressHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.roadmapProgressText {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-primary-darker);
+  letter-spacing: 0.05em;
+}
+
+.roadmapProgressBar {
+  height: 6px;
+  background: var(--color-border); /* Fixed */
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.roadmapProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), #38bdf8);
+  transition: width 0.5s ease;
+}
+
+.timelineWrap {
+  position: relative;
+  padding-left: 14px;
+}
+
+.timelineLine {
+  position: absolute;
+  left: 29px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--color-border); /* Fixed */
+  z-index: 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.tlItem {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: opacity 0.2s ease;
+}
+
+.tlDoneRow {
+  opacity: 0.7;
+}
+
+.tlDoneRow:hover {
+  opacity: 1;
+}
+
+.tlDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-strong); /* Fixed */
+  color: var(--color-muted);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.tlDone {
+  background: var(--color-primary-faint);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  box-shadow: 0 0 12px var(--color-primary-soft);
+}
+
+.tlBody {
+  flex: 1;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.tlTitle {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.tlTitleDone {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.tlMeta {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-primary-darker);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--color-primary-faint);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.medal {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-success-soft);
+  animation: ccPop 0.4s var(--ease-bounce);
+  margin-top: 2px;
+}
+
+/* =========================================================================
+   EMPTY STEP
+   ========================================================================= */
+
+.emptyStep {
+  text-align: center;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-surface); /* Fixed */
+  border: 1px dashed var(--color-border-strong); /* Fixed */
+  border-radius: var(--radius-md);
+}
+
+.emptyStepIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--color-primary-faint);
+  color: var(--color-primary);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.emptyStepTitle {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--color-text);
+}
+
+.emptyStepText {
+  color: var(--color-muted);
+  max-width: 360px;
+  font-size: 14px;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* =========================================================================
+   NOTIFICATIONS
+   ========================================================================= */
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: var(--color-surface); /* Fixed */
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  border: 1px solid var(--color-border); /* Fixed */
+  transition: all 0.2s ease;
+}
+
+.note:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-faint);
+}
+
+.noteDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.noteText {
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+.noteTime {
+  color: var(--color-muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.notifBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-faint);
+  color: var(--color-primary-darker);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary-darker);
+  transition: color 0.2s ease;
+}
+
+.cardLink:hover {
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .welcome {
+    padding: 28px 24px;
+  }
+  .welcomeTitle {
+    font-size: 28px;
+  }
+}

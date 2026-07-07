@@ -1,0 +1,443 @@
+/* =========================================================================
+   Smart Career Chooser — Design System
+   Palette: Teal + Coral + Cream
+   ========================================================================= */
+
+/* 1. LIGHT MODE (Default) */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+:root {
+  /* ── PRIMARY: Electric Indigo ───────────────────────────────────────── */
+  --color-primary: #4f46e5; /* indigo-600 */
+  --color-primary-dark: #4338ca; /* indigo-700 */
+  --color-primary-darker: #3730a3; /* indigo-800 */
+  --color-primary-light: #6366f1; /* indigo-500 */
+  --color-primary-soft: #e0e7ff; /* indigo-100 */
+  --color-primary-faint: #eef2ff; /* indigo-50  */
+
+  /* ── ACCENT: Sky Blue ───────────────────────────────────────────────── */
+  --color-accent: #0284c7;
+  --color-accent-dark: #0369a1;
+  --color-accent-light: #38bdf8;
+  --color-accent-soft: #e0f2fe;
+  --color-accent-faint: #f0f9ff;
+
+  /* ── NEUTRALS: Clean Slate ──────────────────────────────────────────── */
+  --color-bg: #f8fafc; /* slate-50 - Ultra clean background */
+  --color-surface: #ffffff; /* Pure white cards */
+  --color-surface-alt: #f1f5f9; /* slate-100 */
+  --color-border: #e2e8f0; /* slate-200 */
+  --color-border-strong: #cbd5e1; /* slate-300 */
+  --color-text: #0f172a; /* slate-900 - Sharp text */
+  --color-text-soft: #334155; /* slate-700 */
+  --color-muted: #64748b; /* slate-500 */
+  --color-muted-light: #94a3b8; /* slate-400 */
+
+  /* ── SEMANTIC ───────────────────────────────────────────────────────── */
+  --color-success: #10b981;
+  --color-success-soft: #d1fae5;
+  --color-warning: #f59e0b;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fee2e2;
+  --color-info: #3b82f6;
+  --color-info-soft: #dbeafe;
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+
+  /* ── GLASSMORPHISM (Light Mode: Frosted White) ──────────────────────── */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-hover: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+}
+
+/* 2. DARK MODE (Activated by Context) */
+[data-theme="dark"] {
+  /* ── PRIMARY: Brightened for Dark Mode ──────────────────────────────── */
+  --color-primary: #6366f1; /* Bright Indigo */
+  --color-primary-dark: #818cf8;
+  --color-primary-darker: #a5b4fc;
+  --color-primary-light: #4f46e5;
+  --color-primary-soft: #312e81; /* Deep indigo for subtle backgrounds */
+  --color-primary-faint: #1e1b4b;
+
+  /* ── ACCENT ─────────────────────────────────────────────────────────── */
+  --color-accent: #38bdf8;
+  --color-accent-dark: #7dd3fc;
+  --color-accent-soft: #0c4a6e;
+  --color-accent-faint: #082f49;
+
+  /* ── NEUTRALS: Deep OLED Zinc ───────────────────────────────────────── */
+  --color-bg: #09090b; /* zinc-950 - True OLED black */
+  --color-surface: #18181b; /* zinc-900 - Slightly elevated elements */
+  --color-surface-alt: #27272a; /* zinc-800 */
+  --color-border: #27272a; /* Subtle dark borders */
+  --color-border-strong: #3f3f46;
+  --color-text: #fafafa; /* Pure white text */
+  --color-text-soft: #e4e4e7; /* zinc-200 */
+  --color-muted: #a1a1aa; /* zinc-400 */
+  --color-muted-light: #71717a; /* zinc-500 */
+
+  /* ── SEMANTIC ───────────────────────────────────────────────────────── */
+  --color-success: #10b981;
+  --color-success-soft: #064e3b;
+  --color-warning: #fbbf24;
+  --color-warning-soft: #78350f;
+  --color-danger: #ef4444;
+  --color-danger-soft: #7f1d1d;
+  --color-info: #38bdf8;
+  --color-info-soft: #0c4a6e;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.8);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 1);
+
+  /* ── GLASSMORPHISM (Dark Mode: Deep Zinc) ───────────────────────────── */
+  --glass-bg: rgba(24, 24, 27, 0.4);
+  --glass-bg-hover: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================================================
+   RESET + BASE
+   ========================================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.3s var(--ease-out),
+    color 0.3s var(--ease-out); /* SMOOTH THEME SWITCHING */
+}
+
+#root {
+  min-height: 100vh;
+}
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+button {
+  font-family: inherit;
+}
+
+a {
+  color: var(--color-primary-dark);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-primary-darker);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================================================================
+   TYPOGRAPHY
+   ========================================================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 20px;
+}
+h4 {
+  font-size: 17px;
+}
+p {
+  margin: 0;
+  color: var(--color-text-soft);
+  line-height: 1.65;
+}
+
+h1 {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 26px;
+}
+h3 {
+  font-size: 20px;
+}
+h4 {
+  font-size: 17px;
+}
+
+p {
+  margin: 0;
+  color: var(--color-text-soft);
+  line-height: 1.65;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.92em;
+  background: var(--color-primary-faint);
+  color: var(--color-primary-darker);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* =========================================================================
+   SCROLLBAR
+   ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-light);
+}
+
+/* =========================================================================
+   FORMS
+   ========================================================================= */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s var(--ease-out);
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted-light);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+  background: var(--color-surface);
+}
+
+input:disabled,
+textarea:disabled {
+  background: var(--color-bg);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.55;
+}
+
+/* =========================================================================
+   SELECTION
+   ========================================================================= */
+
+::selection {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-darker);
+}
+
+/* =========================================================================
+   GLOBAL ANIMATIONS  (used across modules via animation-name)
+   ========================================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ccPop {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ccPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 10px transparent;
+    opacity: 0.6;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    opacity: 1;
+  }
+}
+
+@keyframes ccGradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ccShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes ccFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes ccSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================================
+   UTILITY: Skeleton loading shimmer
+   ========================================================================= */
+
+.cc-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-border) 0%,
+    var(--color-bg) 50%,
+    var(--color-border) 100%
+  );
+  background-size: 200% 100%;
+  animation: ccShimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* =========================================================================
+   FOCUS-VISIBLE for keyboard accessibility
+   ========================================================================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button:focus-visible {
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.3);
+}
+
+/* =========================================================================
+   UTILITY: spin animation (used by inline loader icons)
+   ========================================================================= */
+
+.spin {
+  animation: ccSpin 0.8s linear infinite;
+}

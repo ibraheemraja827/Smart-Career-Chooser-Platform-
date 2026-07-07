@@ -1,0 +1,390 @@
+/* src/pages/student/CommunityFeed.module.css */
+
+.loadingState,
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 40vh;
+  gap: 16px;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 56px 32px;
+  text-align: center;
+}
+
+.errorState svg {
+  color: var(--color-danger);
+}
+
+.loaderRing {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 4px solid var(--color-primary-soft);
+  border-top-color: var(--color-primary);
+  animation: ccSpin 0.9s linear infinite;
+}
+
+/* =========================================================================
+   LAYOUT
+   ========================================================================= */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   COMPOSER
+   ========================================================================= */
+
+.composer {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+  transition: all 0.2s ease;
+}
+
+.composer:focus-within {
+  border-color: var(--color-primary-soft);
+  box-shadow: 0 4px 12px -3px rgba(13, 148, 136, 0.1);
+}
+
+.composerHead {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.composerAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.composerHead textarea {
+  flex: 1;
+  border: none;
+  resize: none;
+  padding: 0;
+  background: transparent;
+  font-size: 14px;
+  min-height: 60px;
+}
+
+.composerHead textarea:focus {
+  box-shadow: none;
+  background: transparent;
+}
+
+.composerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.tagPicker {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.tagBtn {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tagBtn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.tagBtnActive {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+/* =========================================================================
+   FEED
+   ========================================================================= */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emptyFeed {
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 36px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.post {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  opacity: 0;
+  /* FIX: Change to standard ease-out */
+  animation: slideUpFade 0.4s ease-out forwards;
+  transition: all 0.25s ease-out;
+}
+
+.post:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-soft);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.author {
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-top: 2px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 6px 0;
+  letter-spacing: -0.01em;
+}
+
+.body {
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+
+.action:hover {
+  color: var(--color-primary-dark);
+  background: var(--color-primary-faint);
+}
+
+.actionLiked {
+  color: var(--color-accent);
+}
+
+.actionLiked:hover {
+  color: var(--color-accent-dark);
+  background: var(--color-accent-soft);
+}
+
+/* =========================================================================
+   SIDEBAR
+   ========================================================================= */
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tagCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cloudTag {
+  background: var(--color-primary-faint);
+  color: var(--color-primary-darker);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--color-primary-soft);
+}
+
+.cloudTag:hover {
+  background: var(--color-primary-soft);
+}
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================================================================
+   COMMENTS SECTION
+   ========================================================================= */
+
+.commentsSection {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+  animation: slideDownFade 0.2s var(--ease-out);
+}
+
+.commentList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.commentItem {
+  background: var(--color-bg);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.commentItem strong {
+  color: var(--color-text);
+}
+
+.commentTime {
+  color: var(--color-muted-light);
+  font-size: 11px;
+  margin-left: 6px;
+}
+
+.commentItem p {
+  margin-top: 4px;
+  color: var(--color-text-soft);
+  line-height: 1.4;
+}
+
+.commentInputRow {
+  display: flex;
+  gap: 8px;
+}
+
+.commentInputRow input {
+  flex: 1;
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  font-size: 13px;
+}
+
+.commentInputRow button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.commentInputRow button:disabled {
+  background: var(--color-muted-light);
+  cursor: not-allowed;
+}
+
+.commentInputRow button:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}

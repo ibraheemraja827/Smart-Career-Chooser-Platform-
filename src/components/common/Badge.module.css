@@ -1,0 +1,65 @@
+/* src/components/common/Badge.module.css */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+
+  /* Applies the sleek technical font we just added! */
+  font-family: var(--font-mono, monospace);
+
+  /* Subtle glass border */
+  border: 1px solid transparent;
+}
+
+/* ── LUMINOUS ENTERPRISE TONES ── */
+
+.success {
+  color: #34d399; /* Bright Emerald */
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.danger {
+  color: #f87171; /* Bright Red */
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.primary {
+  color: #818cf8; /* Bright Indigo */
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.accent {
+  color: #fb923c; /* Bright Orange */
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.25);
+}
+
+.info {
+  color: #38bdf8; /* Bright Sky Blue */
+  background: rgba(14, 165, 233, 0.15);
+  border-color: rgba(14, 165, 233, 0.25);
+}
+
+.neutral,
+.default {
+  color: #a8a29e; /* Bright Stone/Zinc */
+  background: rgba(168, 162, 158, 0.15);
+  border-color: rgba(168, 162, 158, 0.25);
+}
+
+/* Optional pulse for 'Success/Active' items to make the table feel alive */
+.badge.success {
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.1);
+}
